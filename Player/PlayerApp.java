@@ -2,7 +2,9 @@ package RpgTXT.Player;
 
 public class PlayerApp {
     public static void main(String[] args) {
+        /*
         Player hero = new Player();
+
 
         hero.name = "Thor";
         hero.role = "Warrior";
@@ -13,6 +15,6 @@ public class PlayerApp {
 
 
         hero.mostrarStatus();
-
+        */
     }
 }

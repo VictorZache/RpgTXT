@@ -2,22 +2,41 @@ package RpgTXT.Player;
 
 public class Player {
 
-    String name;
-    String role;
-    int level = 1;
-    float xp = 0;
-    float xpLimit = 10;
-    float health = 10;
-    float maxHealth = 10;
-    int mana = 5;
-    int maxMana = 5;
-    int strength = 1;
-    int agility = 1;
-    int luck = 1;
-    int gold;
+    private String name;
+    private String role;
+    private int level;
+    private float xp;
+    private float xpLimit;
+    private float health;
+    private float maxHealth;
+    private int mana ;
+    private int maxMana;
+    private int strength;
+    private int agility;
+    private int luck;
+    private int gold;
+
+    public Player(String name, int roll){
+        this.name = name;
+
+        this.level = 1;
+        this.xp = 0;
+        this.xpLimit = 20;
+        this.health = 10;
+        this.maxHealth = 10;
+        this.mana = 10;
+        this.maxMana = 10;
+        this.strength = 1;
+        this.agility = 1;
+        this.luck = 1;
+        this.gold = 0;
+
+        this.role = selecionarClasse(roll);
+    }
+
 
     //Metodos de personagem.
-    void mostrarStatus(){
+    public void mostrarStatus(){
         int tamanhoBarra = 10;
 
         float porcentagemXp = this.xp / this.xpLimit;
@@ -63,12 +82,13 @@ public class Player {
 
 
     }
-
-    void atacar(){
+    //Sera necessario um alvo para atacar
+    public void atacar(){
 
     }
 
-    void podeAtacar(int mana){
+    //Completo ✅
+    public void podeAtacar(){
         if (this.mana >= 1) {
             this.mana = this.mana - 1;
             atacar();
@@ -78,12 +98,14 @@ public class Player {
         }
     }
 
-
-    void receberDano(int danoRecebido){
+    //Necessario novas mecanicas para o calculo de dano
+    public void receberDano(int danoRecebido){
         health = health - danoRecebido;
+        verificarVivo();
     }
 
-    void ganharXp(float xpGanho){
+    //Completo ✅
+    public void ganharXp(float xpGanho){
         xp = xp + xpGanho;
 
         if (xp >= xpLimit){
@@ -93,13 +115,15 @@ public class Player {
 
     }
 
-    void usePotion(){
+    //Sera necessario implementar um inventario
+    public void usePotion(){
         if(health < maxHealth){
             health++;
         }
     }
 
-    void subirLevel(){
+    //Completo ✅
+    private void subirLevel(){
 
         while (xp >= xpLimit){
             level++;
@@ -112,32 +136,92 @@ public class Player {
 
     }
 
-    void selecionarClasse(int role){
+    //Completo ✅
+    private String selecionarClasse(int role){
         switch (role){
             case 1:
-                this.role = "Warrior";
                 this.maxHealth = this.maxHealth + 2;
                 this.health = this.health +2;
                 this.mana = this.mana - 2;
                 this.strength = this.strength + 2;
-                break;
+                return "Warrior";
+
             case 2:
-                this.role = "Wizard";
+
                 this.maxHealth = this.maxHealth - 1;
                 this.health = this.health -2;
                 this.mana = this.mana + 1;
                 this.strength = this.strength + 2;
-                break;
+                return "Wizard";
+
             case 3:
-                this.role = "Rogue";
+
                 this.mana = this.mana - 1;
                 this.maxMana = this.maxMana - 1;
                 this.strength = this.strength + 2;
                 this.agility = this.agility + 2;
                 this.luck ++;
-                break;
+                return "Rogue";
+
+        }
+        return "";
+    }
+
+    private void verificarVivo(){
+        if(this.health <= 0){
+            //gameOver()
         }
     }
 
+    public String getName() {
+        return name;
+    }
 
+    public String getRole() {
+        return role;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public float getXp() {
+        return xp;
+    }
+
+    public float getXpLimit() {
+        return xpLimit;
+    }
+
+    public float getHealth() {
+        return health;
+    }
+
+    public float getMaxHealth() {
+        return maxHealth;
+    }
+
+    public int getMana() {
+        return mana;
+    }
+
+    public int getMaxMana() {
+        return maxMana;
+    }
+
+    public int getStrength() {
+        return strength;
+    }
+
+    public int getAgility() {
+        return agility;
+    }
+
+    public int getLuck() {
+        return luck;
+    }
+
+    public int getGold() {
+        return gold;
+    }
 }
